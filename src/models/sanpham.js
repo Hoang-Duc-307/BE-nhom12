@@ -22,7 +22,7 @@ export default (sequelize, DataTypes) => {
     );
 
     SanPham.associate = (models) => {
-        // Ví dụ: SanPham.belongsTo(models.User);
+        SanPham.hasMany(models.OrderDetail, { foreignKey: 'sanPhamId', as: 'orderDetails' });
     };
 
     return SanPham;

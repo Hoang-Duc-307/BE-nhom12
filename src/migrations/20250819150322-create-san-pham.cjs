@@ -10,13 +10,15 @@ module.exports = {
         type: Sequelize.INTEGER
       },
       ten_mon: {
-        type: Sequelize.STRING
+        type: Sequelize.STRING,
+        allowNull: false
       },
       anh: {
         type: Sequelize.STRING
       },
       gia: {
-        type: Sequelize.DECIMAL
+        type: Sequelize.DECIMAL(10, 2),
+        allowNull: false
       },
       mo_ta: {
         type: Sequelize.TEXT
@@ -28,7 +30,9 @@ module.exports = {
         type: Sequelize.STRING
       },
       trang_thai: {
-        type: Sequelize.STRING
+        type: Sequelize.ENUM('hien', 'an'),
+        allowNull: false,
+        defaultValue: 'hien'
       },
       phan_loai: {
         type: Sequelize.STRING
@@ -38,11 +42,13 @@ module.exports = {
       },
       createdAt: {
         allowNull: false,
-        type: Sequelize.DATE
+        type: Sequelize.DATE,
+        defaultValue: Sequelize.NOW
       },
       updatedAt: {
         allowNull: false,
-        type: Sequelize.DATE
+        type: Sequelize.DATE,
+        defaultValue: Sequelize.NOW
       }
     });
   },

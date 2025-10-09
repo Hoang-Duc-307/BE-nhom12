@@ -37,6 +37,7 @@ npm install --save-dev sequelize-cli
 - Chạy migration (từ thư mục `server` nơi có `package.json` và `node_modules`):
 
 ```powershell
+npx sequelize-cli db:migrate --config src/config/config.json --migrations-path src/migrations
 npx sequelize db:migrate --config src/config/config.json --migrations-path src/migrations
 ```
 
@@ -60,51 +61,52 @@ Hoặc dùng công cụ quản lý DB như MySQL Workbench, DBeaver.
 
 ---
 
- Nếu muốn, tôi có thể:
- 
- - Thêm migration mới để cập nhật schema dựa trên model hiện tại;
- - Hoặc chỉnh lại migration để mọi kiểu dữ liệu khớp chính xác (ví dụ DECIMAL(10,2) cho `gia`).
- 
- ---
- 
- 5. Tự động an toàn khi chạy trên server (khuyến nghị)
- 
- - Để tránh mất dữ liệu, server mặc định KHÔNG tự động thực thi `create_sanphams_table.sql` khi khởi động.
- - Nếu bạn muốn bật (chỉ dùng trên môi trường dev hoặc staging), set biến môi trường `RUN_CREATE_TABLE=true`.
- 
- Ví dụ (PowerShell):
- 
- ```powershell
- $env:RUN_CREATE_TABLE='true'
- node server.js
- ```
- 
- 6. Endpoint admin để chạy thủ công (an toàn hơn trên server production)
- 
- - Có một endpoint POST bảo mật: `/admin/run-create-table`.
- - Để gọi, gửi header `x-admin-token` bằng giá trị `ADMIN_TOKEN` bạn cấu hình trên server.
- 
- Ví dụ sử dụng PowerShell + curl:
- 
- ```powershell
- curl -X POST "http://localhost:8080/admin/run-create-table" -H "x-admin-token: your_admin_token"
- ```
- 
- Hoặc dùng PowerShell:
- 
- ```powershell
- Invoke-RestMethod -Method POST -Uri "http://localhost:8080/admin/run-create-table" -Headers @{ 'x-admin-token' = 'your_admin_token' }
- ```
- 
- Hành vi endpoint:
- - Trước khi tạo, server sẽ kiểm tra nếu bảng `SanPhams` đã tồn tại thì sẽ không tạo lại (giữ nguyên dữ liệu).
- - Endpoint cũng tự động lọc bỏ các câu lệnh `DROP`/`TRUNCATE` trong file SQL để giảm rủi ro xóa dữ liệu.
- 
- 7. Biến môi trường liên quan
- 
- - `RUN_CREATE_TABLE`: 'true' để cố gắng chạy khi khởi động (mặc định không bật).
- - `ADMIN_TOKEN`: chuỗi bí mật để cho phép gọi endpoint `/admin/run-create-table`.
- 
- ---
- 
- Nếu bạn muốn tôi triển khai thêm: logging chi tiết, giới hạn IP cho endpoint admin, hoặc tạo script npm để chạy thủ công, nói tôi biết.
+Nếu muốn, tôi có thể:
+
+- Thêm migration mới để cập nhật schema dựa trên model hiện tại;
+- Hoặc chỉnh lại migration để mọi kiểu dữ liệu khớp chính xác (ví dụ DECIMAL(10,2) cho `gia`).
+
+---
+
+5.  Tự động an toàn khi chạy trên server (khuyến nghị)
+
+- Để tránh mất dữ liệu, server mặc định KHÔNG tự động thực thi `create_sanphams_table.sql` khi khởi động.
+- Nếu bạn muốn bật (chỉ dùng trên môi trường dev hoặc staging), set biến môi trường `RUN_CREATE_TABLE=true`.
+
+Ví dụ (PowerShell):
+
+```powershell
+$env:RUN_CREATE_TABLE='true'
+node server.js
+```
+
+6.  Endpoint admin để chạy thủ công (an toàn hơn trên server production)
+
+- Có một endpoint POST bảo mật: `/admin/run-create-table`.
+- Để gọi, gửi header `x-admin-token` bằng giá trị `ADMIN_TOKEN` bạn cấu hình trên server.
+
+Ví dụ sử dụng PowerShell + curl:
+
+```powershell
+curl -X POST "http://localhost:8080/admin/run-create-table" -H "x-admin-token: your_admin_token"
+```
+
+Hoặc dùng PowerShell:
+
+```powershell
+Invoke-RestMethod -Method POST -Uri "http://localhost:8080/admin/run-create-table" -Headers @{ 'x-admin-token' = 'your_admin_token' }
+```
+
+Hành vi endpoint:
+
+- Trước khi tạo, server sẽ kiểm tra nếu bảng `SanPhams` đã tồn tại thì sẽ không tạo lại (giữ nguyên dữ liệu).
+- Endpoint cũng tự động lọc bỏ các câu lệnh `DROP`/`TRUNCATE` trong file SQL để giảm rủi ro xóa dữ liệu.
+
+7.  Biến môi trường liên quan
+
+- `RUN_CREATE_TABLE`: 'true' để cố gắng chạy khi khởi động (mặc định không bật).
+- `ADMIN_TOKEN`: chuỗi bí mật để cho phép gọi endpoint `/admin/run-create-table`.
+
+---
+
+Nếu bạn muốn tôi triển khai thêm: logging chi tiết, giới hạn IP cho endpoint admin, hoặc tạo script npm để chạy thủ công, nói tôi biết.

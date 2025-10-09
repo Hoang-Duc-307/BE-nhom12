@@ -48,8 +48,16 @@ for (const file of files) {
     const modulePath = path.join(__dirname, file);
     const moduleURL = pathToFileURL(modulePath).href; // chuyển sang file:// URL
     const modelModule = await import(moduleURL);
-    const model = modelModule.default(sequelize, Sequelize.DataTypes);
-    db[model.name] = model;
+
+    // modelModule.default should be a factory function (sequelize, DataTypes) => Model
+    const modelFactory = modelModule && (modelModule.default || null);
+    if (typeof modelFactory === 'function') {
+        const model = modelFactory(sequelize, Sequelize.DataTypes);
+        db[model.name] = model;
+    } else {
+        // Nếu file không export default function, bỏ qua và log để debug
+        console.warn(`⚠️ Bỏ qua file model không hợp lệ: ${file}`);
+    }
 }
 
 // --- Gọi associate nếu có ---
